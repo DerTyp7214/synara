@@ -12,7 +12,7 @@
 
   let { children } = $props()
 
-  let bare = $derived(page.url.pathname.startsWith('/share'))
+  let bare = $derived(['/share', '/quiz'].some((p) => page.url.pathname.startsWith(p)))
 
   onMount(() => design.sync())
 

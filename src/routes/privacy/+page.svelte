@@ -9,7 +9,7 @@
 <section class="pt-10 pb-(--section-space) md:pt-16">
   <div class="shell-narrow">
     <h1 class="h-display">Privacy policy</h1>
-    <p class="meta mt-4">Last updated: <span class="readout">2026-10-27</span></p>
+    <p class="meta mt-4">Last updated: <span class="readout">2026-12-06</span></p>
 
     <article class="prose mt-10">
       <p>
@@ -50,6 +50,30 @@
           loads the page.
         </li>
         <li>
+          The friend quiz page (<code>/quiz/</code>) plays a quiz that someone made in Synara and
+          shared with you:
+          <ul>
+            <li>
+              The part of the link after <code>#</code> holds the address of the quiz owner's server and
+              the key that unlocks the quiz. Browsers never send this part to a website, so it never leaves
+              your device.
+            </li>
+            <li>
+              The page downloads the quiz from the quiz owner's server, through the proxy that
+              server is set up with. The quiz is encrypted, and the page unlocks it on your device.
+            </li>
+            <li>
+              When you finish, it sends only the name you enter, the answers you picked and how long
+              each answer took to the quiz owner's server, through the same proxy. The quiz owner
+              sees your name and score on their leaderboard.
+            </li>
+            <li>
+              Nothing from the quiz page is sent to the developer of Synara or to any other service.
+              Like any web request, these requests include your IP address.
+            </li>
+          </ul>
+        </li>
+        <li>
           The site is hosted on GitHub Pages, which may process your IP address in its server logs
           under GitHub's own privacy policy.
         </li>
@@ -69,6 +93,10 @@
           server, not by the developer of Synara. The apps never send anything to the developer,
           apart from the song identifier and your IP address reaching Synara's link resolver when
           you open a share page.
+        </li>
+        <li>
+          A friend quiz sends your name and answers only to the server of the friend who shared it,
+          never to the developer of Synara.
         </li>
       </ul>
       <h2>Data stored on your device</h2>
