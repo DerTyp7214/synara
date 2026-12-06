@@ -13,9 +13,10 @@ import {
   unpackBundle,
   type AssetUrls,
   type QuizManifest,
-  type QuizQuestion,
+  type QuizOption,
 } from './bundle'
 import { QuizDecryptError, decryptBundle, deriveAccessToken } from './crypto'
+import { randomIndex, shuffled } from './shuffle'
 import { QuizLinkError, isReachableFrom, parseQuizLink, type QuizLink } from './link'
 
 export type QuizPhase = 'loading' | 'ready' | 'name' | 'question' | 'score' | 'error'
@@ -27,6 +28,17 @@ export const LOAD_STEPS = ['find', 'download', 'unlock', 'prepare'] as const
 export type LoadStep = (typeof LOAD_STEPS)[number]
 
 const PREPARE_TIMEOUT_MS = 6000
+const FIXED_ORDER_TYPES = new Set(['LISTEN_TIME_OF_DAY'])
+
+export interface PlayedQuestion {
+  type: string
+  prompt: string
+  clip: string | null
+  options: QuizOption[]
+  correct: number
+  order: number[]
+  variant: number
+}
 
 function silentWav(): Blob {
   const samples = 800
@@ -81,6 +93,7 @@ export class QuizGame {
   clipCount = $state(0)
   error = $state<QuizErrorKind | null>(null)
   manifest = $state.raw<QuizManifest | null>(null)
+  played = $state.raw<PlayedQuestion[]>([])
 
   name = $state('')
   index = $state(0)
@@ -108,8 +121,8 @@ export class QuizGame {
   private round = 0
   private destroyed = false
 
-  get question(): QuizQuestion | null {
-    return this.manifest?.questions[this.index] ?? null
+  get question(): PlayedQuestion | null {
+    return this.played[this.index] ?? null
   }
   get questionCount() {
     return this.manifest?.questions.length ?? 0
@@ -121,7 +134,7 @@ export class QuizGame {
     return this.points.reduce((a, b) => a + b, 0)
   }
   get rightCount() {
-    return this.answers.filter((a, i) => a.option === this.manifest?.questions[i]?.correct).length
+    return this.answers.filter((_, i) => this.wasRight(i)).length
   }
   get finalScore() {
     return this.result?.score ?? this.runningScore
@@ -155,6 +168,11 @@ export class QuizGame {
   }
   get deepLink() {
     return this.link ? `synara://quiz#${this.link.fragment}` : null
+  }
+
+  wasRight(i: number) {
+    const answer = this.answers[i]
+    return answer !== undefined && answer.option === this.played[i]?.correct
   }
 
   url(ref: string | null) {
@@ -197,8 +215,24 @@ export class QuizGame {
       if (this.destroyed) return
       this.urls = createAssetUrls(bundle.assets)
       this.manifest = bundle.manifest
+      this.played = bundle.manifest.questions.map((q) => {
+        const variant = randomIndex(q.variants.length)
+        const v = q.variants[variant]
+        const order = FIXED_ORDER_TYPES.has(q.type)
+          ? v.options.map((_, i) => i)
+          : shuffled(v.options.length)
+        return {
+          type: q.type,
+          prompt: q.prompt,
+          clip: v.clip,
+          options: v.options,
+          correct: v.correct,
+          order,
+          variant,
+        }
+      })
       this.step = 'prepare'
-      const clips = bundle.manifest.questions
+      const clips = this.played
         .map((q) => q.clip)
         .filter((c, n, all): c is string => c !== null && all.indexOf(c) === n)
       this.clipCount = clips.length
@@ -302,7 +336,7 @@ export class QuizGame {
     this.elapsed = ms
     this.picked = option
     const right = option === q.correct
-    this.answers = [...this.answers, { option, ms: Math.round(ms) }]
+    this.answers = [...this.answers, { variant: q.variant, option, ms: Math.round(ms) }]
     this.points = [...this.points, scorePoints(m.scoring, m.clipSeconds, right, ms)]
   }
 
@@ -396,6 +430,7 @@ export class QuizGame {
     this.clipCount = 0
     this.error = null
     this.manifest = null
+    this.played = []
     this.link = null
   }
 

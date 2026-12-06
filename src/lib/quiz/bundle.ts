@@ -18,12 +18,16 @@ export interface QuizOption {
   cover: string | null
 }
 
-export interface QuizQuestion {
-  type: string
-  prompt: string
+export interface QuizVariant {
   clip: string | null
   options: QuizOption[]
   correct: number
+}
+
+export interface QuizQuestion {
+  type: string
+  prompt: string
+  variants: QuizVariant[]
 }
 
 export interface QuizManifest {
@@ -102,25 +106,32 @@ function parseManifest(raw: unknown): QuizManifest {
 
   const questions: QuizQuestion[] = raw.questions.map((q, i) => {
     if (!isObject(q)) throw new QuizBundleError(`Question ${i} is not an object`)
-    if (!Array.isArray(q.options) || q.options.length < 2) {
-      throw new QuizBundleError(`Question ${i} needs options`)
+    if (!Array.isArray(q.variants) || q.variants.length === 0) {
+      throw new QuizBundleError(`Question ${i} needs variants`)
     }
-    const options: QuizOption[] = q.options.map((o, j) => {
-      if (!isObject(o)) throw new QuizBundleError(`Option ${i}.${j} is not an object`)
-      return {
-        title: str(o.title, `options[${i}.${j}].title`),
-        artist: optStr(o.artist, `options[${i}.${j}].artist`),
-        cover: ref(o.cover, `options[${i}.${j}].cover`),
+    const variants: QuizVariant[] = q.variants.map((v, k) => {
+      if (!isObject(v)) throw new QuizBundleError(`Variant ${i}.${k} is not an object`)
+      if (!Array.isArray(v.options) || v.options.length < 2) {
+        throw new QuizBundleError(`Variant ${i}.${k} needs options`)
       }
+      const options: QuizOption[] = v.options.map((o, j) => {
+        if (!isObject(o)) throw new QuizBundleError(`Option ${i}.${k}.${j} is not an object`)
+        return {
+          title: str(o.title, `options[${i}.${k}.${j}].title`),
+          artist: optStr(o.artist, `options[${i}.${k}.${j}].artist`),
+          cover: ref(o.cover, `options[${i}.${k}.${j}].cover`),
+        }
+      })
+      const correct = int(v.correct, `variants[${i}.${k}].correct`)
+      if (correct >= options.length) {
+        throw new QuizBundleError(`Variant ${i}.${k} has no right answer`)
+      }
+      return { clip: ref(v.clip, `variants[${i}.${k}].clip`), options, correct }
     })
-    const correct = int(q.correct, `questions[${i}].correct`)
-    if (correct >= options.length) throw new QuizBundleError(`Question ${i} has no right answer`)
     return {
       type: str(q.type, `questions[${i}].type`),
       prompt: str(q.prompt, `questions[${i}].prompt`),
-      clip: ref(q.clip, `questions[${i}].clip`),
-      options,
-      correct,
+      variants,
     }
   })
 

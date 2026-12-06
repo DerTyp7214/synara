@@ -29,6 +29,7 @@ export interface DownloadedBundle {
 }
 
 export interface QuizAnswer {
+  variant: number
   option: number
   ms: number
 }

@@ -235,21 +235,22 @@
               </p>
             </div>
             <ul class="mq-options" class:grid2={q.options.length % 2 === 0}>
-              {#each q.options as option, i (i)}
-                {@const right = game.answered && i === q.correct}
-                {@const wrong = game.answered && i === game.picked && i !== q.correct}
+              {#each q.order as original, i (original)}
+                {@const option = q.options[original]}
+                {@const right = game.answered && original === q.correct}
+                {@const wrong = game.answered && original === game.picked && original !== q.correct}
                 {@const cover = game.url(option.cover)}
                 <li {@attach enter({ y: 18, duration: 300, delay: 120 + i * 60 })}>
                   <button
                     class="mq-option"
                     class:right
                     class:wrong
-                    class:picked={game.picked === i}
+                    class:picked={game.picked === original}
                     data-quiz-option
                     aria-disabled={game.answered || !game.clipStarted}
-                    aria-pressed={game.picked === i}
+                    aria-pressed={game.picked === original}
                     aria-keyshortcuts={i < 9 ? String(i + 1) : undefined}
-                    onclick={() => game.pick(i)}
+                    onclick={() => game.pick(original)}
                   >
                     {#if i < 9}<span class="mq-num" aria-hidden="true">{i + 1}</span>{/if}
                     {#if cover}
@@ -268,7 +269,7 @@
                         <span class="mq-pop"
                           ><Check class="size-5" aria-label="Right answer" /></span
                         >
-                        {#if game.picked === i}<span class="tabular"
+                        {#if game.picked === original}<span class="tabular"
                             >+{game.points[game.index]}</span
                           ><span class="mq-float" aria-hidden="true"
                             >+{game.points[game.index]}</span
@@ -312,7 +313,7 @@
           </div>
           <ol class="mq-dots" aria-label="Your answers">
             {#each m.questions, i}
-              {@const ok = game.answers[i]?.option === m.questions[i].correct}
+              {@const ok = game.wasRight(i)}
               <li
                 data-state={ok ? 'right' : 'wrong'}
                 {@attach enter({ transform: 'scaleX(0)', duration: 300, delay: 300 + i * 80 })}

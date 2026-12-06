@@ -67,7 +67,7 @@
   }
 
   function answerState(i: number) {
-    return game.answers[i]?.option === m?.questions[i]?.correct ? 'right' : 'wrong'
+    return game.wasRight(i) ? 'right' : 'wrong'
   }
 
   let m = $derived(game.manifest)
@@ -278,21 +278,22 @@
               </p>
             </div>
             <ul class="rq-options" class:grid2={q.options.length % 2 === 0}>
-              {#each q.options as option, i (i)}
-                {@const right = game.answered && i === q.correct}
-                {@const wrong = game.answered && i === game.picked && i !== q.correct}
+              {#each q.order as original, i (original)}
+                {@const option = q.options[original]}
+                {@const right = game.answered && original === q.correct}
+                {@const wrong = game.answered && original === game.picked && original !== q.correct}
                 {@const cover = game.url(option.cover)}
                 <li {@attach enter({ transform: 'none', duration: 200, delay: 80 + i * 60 })}>
                   <button
                     class="key rq-option"
                     class:right
                     class:wrong
-                    class:picked={game.picked === i}
+                    class:picked={game.picked === original}
                     data-quiz-option
                     aria-disabled={game.answered || !game.clipStarted}
-                    aria-pressed={game.picked === i}
+                    aria-pressed={game.picked === original}
                     aria-keyshortcuts={i < 9 ? String(i + 1) : undefined}
-                    onclick={() => game.pick(i)}
+                    onclick={() => game.pick(original)}
                   >
                     <span
                       class="led"
@@ -316,9 +317,9 @@
                     </span>
                     {#if right}
                       <span class="readout rq-mark"
-                        >{game.picked === i
+                        >{game.picked === original
                           ? `+${game.points[game.index]}`
-                          : 'Answer'}{#if game.picked === i}<span
+                          : 'Answer'}{#if game.picked === original}<span
                             class="rq-float"
                             aria-hidden="true">+{game.points[game.index]}</span
                           >{/if}</span
@@ -364,7 +365,7 @@
           </div>
           <ol class="rq-segments rq-score-segments" aria-label="Your answers">
             {#each m.questions, i}
-              {@const ok = game.answers[i]?.option === m.questions[i].correct}
+              {@const ok = game.wasRight(i)}
               <li
                 data-state={ok ? 'right' : 'wrong'}
                 {@attach enter({ transform: 'none', duration: 160, delay: 300 + i * 80 })}

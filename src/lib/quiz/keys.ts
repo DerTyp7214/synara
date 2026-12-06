@@ -18,10 +18,10 @@ export function quizKeys(game: QuizGame) {
     const q = game.question
     if (!q) return
     if (/^[1-9]$/.test(e.key)) {
-      const option = Number(e.key) - 1
-      if (option >= q.options.length || option >= MAX_KEY_OPTIONS) return
+      const position = Number(e.key) - 1
+      if (position >= q.order.length || position >= MAX_KEY_OPTIONS) return
       e.preventDefault()
-      if (!e.repeat && !game.answered) game.pick(option)
+      if (!e.repeat && !game.answered) game.pick(q.order[position])
       return
     }
     if (e.key === 'Enter' || e.key === ' ') {
