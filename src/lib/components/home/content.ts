@@ -103,7 +103,10 @@ export const features: { title: string; body: string }[] = [
     body: 'Add importers, indexers, routes, scheduled tasks or screens with a Kotlin or Java plugin.',
   },
   { title: 'Philips Hue', body: 'Light sync during playback.' },
-  { title: 'Backups', body: 'Backups and restore.' },
+  {
+    title: 'Backups',
+    body: 'Nightly backups of the database and covers, and a new server can start from one.',
+  },
 ]
 
 export const apps: { name: string; note: string; soon?: boolean; items: string[] }[] = [

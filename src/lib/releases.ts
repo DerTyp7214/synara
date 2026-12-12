@@ -95,13 +95,13 @@ const POSTGRES_COMPOSE = `services:
     restart: unless-stopped
 
   db:
-    image: postgres:15
+    image: postgres:19
     command: -N 1000                            # Synara opens many connections
     environment:
       POSTGRES_DB: synara
       POSTGRES_PASSWORD: change-me-db-password
     volumes:
-      - postgres:/var/lib/postgresql/data
+      - postgres:/var/lib/postgresql
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U postgres"]
       interval: 30s
@@ -146,12 +146,12 @@ const FULL_COMPOSE = `services:
     restart: unless-stopped
 
   db:
-    image: postgres:15
+    image: postgres:19
     command: -N 1000                            # Synara opens many connections
     environment:
       POSTGRES_DB: synara
       POSTGRES_PASSWORD: change-me-db-password
-    volumes: ["postgres:/var/lib/postgresql/data"]
+    volumes: ["postgres:/var/lib/postgresql"]
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U postgres"]
       interval: 30s

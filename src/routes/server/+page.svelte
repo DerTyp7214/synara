@@ -4,15 +4,19 @@
   import ServerNotes from '$lib/components/server/ServerNotes.svelte'
   import EnvTable from '$lib/components/server/EnvTable.svelte'
   import DocLinks from '$lib/components/server/DocLinks.svelte'
+  import SynaraProxy from '$lib/components/server/SynaraProxy.svelte'
+  import OptionalServices from '$lib/components/server/OptionalServices.svelte'
+  import UsersAdmins from '$lib/components/server/UsersAdmins.svelte'
+  import Inline from '$lib/components/content/Inline.svelte'
   import ServerModern from '$lib/designs/modern/pages/ServerModern.svelte'
-  import { intro } from '$lib/components/server/content'
+  import { backups, intro, servicesIntro, synaraProxy, users } from '$lib/components/server/content'
 </script>
 
 <svelte:head>
   <title>Run a server | Synara</title>
   <meta
     name="description"
-    content="Self-host Synara with Docker Compose: requirements, a minimal SQLite setup, a full setup with Postgres and a Redis cluster, environment variables and first steps."
+    content="Self-host Synara with Docker Compose: requirements, SQLite, Postgres and full setups, the Synara proxy, optional services, backups, users and environment variables."
   />
 </svelte:head>
 
@@ -39,6 +43,41 @@
     <div class="shell grid grid-cols-1 gap-10 lg:grid-cols-[17rem_minmax(0,1fr)] lg:gap-12">
       <h2 id="notes-h" class="h-section self-start">Good to know</h2>
       <ServerNotes />
+    </div>
+  </section>
+
+  <section class="section section-ruled" aria-labelledby="proxy-h">
+    <div class="shell">
+      <h2 id="proxy-h" class="h-section">{synaraProxy.title}</h2>
+      <div class="mt-10"><SynaraProxy /></div>
+    </div>
+  </section>
+
+  <section class="section section-ruled" aria-labelledby="services-h">
+    <div class="shell">
+      <h2 id="services-h" class="h-section">{servicesIntro.title}</h2>
+      <p class="lead mt-4">{servicesIntro.lead}</p>
+      <div class="mt-10"><OptionalServices /></div>
+    </div>
+  </section>
+
+  <section class="section section-ruled" aria-labelledby="backups-h">
+    <div class="shell grid grid-cols-1 gap-10 lg:grid-cols-[17rem_minmax(0,1fr)] lg:gap-12">
+      <div class="self-start">
+        <h2 id="backups-h" class="h-section">{backups.title}</h2>
+        <p class="meta mt-4"><Inline text={backups.lead} /></p>
+      </div>
+      <ServerNotes items={backups.points} />
+    </div>
+  </section>
+
+  <section class="section section-ruled" aria-labelledby="users-h">
+    <div class="shell grid grid-cols-1 gap-10 lg:grid-cols-[17rem_minmax(0,1fr)] lg:gap-12">
+      <div class="self-start">
+        <h2 id="users-h" class="h-section">{users.title}</h2>
+        <p class="meta mt-4"><Inline text={users.lead} /></p>
+      </div>
+      <div class="min-w-0"><UsersAdmins /></div>
     </div>
   </section>
 
