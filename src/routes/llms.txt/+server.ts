@@ -1,11 +1,10 @@
 import { REPO, REPO_BRANCH } from '$lib/docs/config'
 import { fileForSlug, flatNav, nav } from '$lib/docs/load'
 import { hero } from '$lib/components/home/content'
+import { SITE } from '$lib/site'
 import type { RequestHandler } from './$types'
 
 export const prerender = true
-
-const SITE = 'https://synara.audio'
 
 /** Real user pages, with the same descriptions the pages use for their meta tags. */
 const pages: { title: string; path: string; description: string }[] = [

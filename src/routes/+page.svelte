@@ -11,8 +11,8 @@
   import ModernCta from '$lib/designs/modern/home/Cta.svelte'
   import { hero, sections } from '$lib/components/home/content'
   import { REPO } from '$lib/docs/config'
+  import { SITE } from '$lib/site'
 
-  const SITE = 'https://synara.audio'
   const jsonLd = {
     '@context': 'https://schema.org',
     '@graph': [
