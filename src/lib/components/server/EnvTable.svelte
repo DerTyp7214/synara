@@ -1,6 +1,6 @@
 <script lang="ts">
   import Inline from '$lib/components/content/Inline.svelte'
-  import { envVars } from './content'
+  import { envGroups } from './content'
 </script>
 
 <!-- A printed specification plate, screwed to the panel -->
@@ -19,19 +19,30 @@
           <th scope="col" class="legend">Default</th>
         </tr>
       </thead>
-      <tbody>
-        {#each envVars as v (v.name)}
-          <tr>
-            <th scope="row"><code class="readout text-ink">{v.name}</code></th>
-            <td class="text-ink/90"><Inline text={v.body} /></td>
-            <td>
-              {#if v.def}<code class="readout text-muted">{v.def}</code>{:else}<span
-                  class="text-faint">none</span
-                >{/if}
-            </td>
+      {#each envGroups as g (g.title)}
+        <tbody>
+          <tr class="group">
+            <th scope="colgroup" colspan="3" class="legend">{g.title}</th>
           </tr>
-        {/each}
-      </tbody>
+          {#each g.vars as v (v.name)}
+            <tr>
+              <th scope="row">
+                <!-- Long names may break after an underscore, so the description keeps its room. -->
+                <code class="readout text-ink"
+                  >{#each v.name.split('_') as part, k (k)}{#if k > 0}_<wbr
+                      />{/if}{part}{/each}</code
+                >
+              </th>
+              <td class="text-ink/90"><Inline text={v.body} /></td>
+              <td>
+                {#if v.def}<code class="readout text-muted">{v.def}</code>{:else}<span
+                    class="text-faint">none</span
+                  >{/if}
+              </td>
+            </tr>
+          {/each}
+        </tbody>
+      {/each}
     </table>
   </div>
 </div>
@@ -62,7 +73,16 @@
     font-weight: 600;
     border-bottom: 2px solid var(--color-line-strong);
   }
-  tbody tr:last-child :is(th, td) {
+  /* Group label row: the plate's own legend, with air above it after the first group. */
+  tr.group th {
+    padding-top: 1.75rem;
+    color: var(--color-accent-ink);
+    border-bottom: 1px solid var(--color-line-strong);
+  }
+  tbody:first-of-type tr.group th {
+    padding-top: 1rem;
+  }
+  tbody:last-of-type tr:last-child :is(th, td) {
     border-bottom: 0;
     padding-bottom: 0;
   }
