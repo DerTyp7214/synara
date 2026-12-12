@@ -32,6 +32,8 @@ Markdown sources of the synara-api documentation.
 - [Synara API Constants](https://raw.githubusercontent.com/DerTyp7214/synara-api/master/docs/API_CONSTANTS.md)
 - [Synara Server UI Contributions](https://raw.githubusercontent.com/DerTyp7214/synara-api/master/docs/SERVER_UI_CONTRIBUTIONS.md)
 - [Environment Variables Documentation](https://raw.githubusercontent.com/DerTyp7214/synara-api/master/docs/ENVIRONMENT_VARIABLES.md)
+- [Server Administration](https://raw.githubusercontent.com/DerTyp7214/synara-api/master/docs/SERVER_ADMINISTRATION.md): Backups and restore, setting up from a backup or another server, mirroring, mDNS discovery, and the link resolver, TheAudioDB and Philips Hue.
+- [Image Cache](https://raw.githubusercontent.com/DerTyp7214/synara-api/master/docs/IMAGE_CACHE.md): The image cache that gives covers a public URL for Discord Rich Presence, and the HTTP contract its host has to follow.
 - [Synara Custom Plugins](https://raw.githubusercontent.com/DerTyp7214/synara-api/master/docs/PLUGINS.md): Writing a plugin (ISynaraPlugin): importers, indexers, routes, scheduled tasks, server-driven UI.
 - [Synara MCP (listen history)](https://raw.githubusercontent.com/DerTyp7214/synara-api/master/docs/MCP.md): The read-only Model Context Protocol endpoint for querying listening history from an AI assistant.
 - [Synara Listen Backup](https://raw.githubusercontent.com/DerTyp7214/synara-api/master/docs/LISTEN_BACKUP.md): Running a standalone receiver that keeps a copy of listening history.
