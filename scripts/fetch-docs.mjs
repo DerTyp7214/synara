@@ -25,7 +25,7 @@ try {
     git(['remote', 'add', 'origin', repo], dest)
     git(['sparse-checkout', 'set', '--no-cone', '/docs/', '/README.md'], dest)
   }
-  git(['fetch', '-q', '--depth=1', 'origin', 'HEAD'], dest)
+  git(['fetch', '-q', '--no-recurse-submodules', '--depth=1', 'origin', 'HEAD'], dest)
   git(['checkout', '-q', '-f', 'FETCH_HEAD'], dest)
   const sha = git(['rev-parse', 'HEAD'], dest)
   writeFileSync(join(dest, '.sha'), sha + '\n')
