@@ -10,6 +10,7 @@
   import MessagesSquare from '@lucide/svelte/icons/messages-square'
   import Radio from '@lucide/svelte/icons/radio'
   import Podcast from '@lucide/svelte/icons/podcast'
+  import Link from '@lucide/svelte/icons/link'
   import CodeBlock from '$lib/components/CodeBlock.svelte'
   import Inline from '$lib/components/content/Inline.svelte'
   import ChannelToggle from '$lib/components/download/ChannelToggle.svelte'
@@ -51,7 +52,7 @@
   // Crossfade the code when a switch changes it, but not on first paint.
   let swapped = $state(false)
   const reqIcons = [Container, HardDrive, Globe]
-  const serviceIcons = [Image, KeyRound, History, MessagesSquare, Radio, Podcast]
+  const serviceIcons = [Image, KeyRound, History, MessagesSquare, Radio, Podcast, Link]
 </script>
 
 <div class="shell mp">

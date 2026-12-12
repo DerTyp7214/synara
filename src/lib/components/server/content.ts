@@ -73,6 +73,10 @@ export const notes: { title: string; body: string; href?: string; linkLabel?: st
     body: 'Redis is optional. Leave `REDIS_HOST` empty to run without it. Synara connects to Redis in cluster mode only. Pointed at a plain standalone Redis, the server fails to start, so use `synara-redis-cluster` as in the full file.',
   },
   {
+    title: 'Finding the server on your network',
+    body: 'Apps look for servers on your network over Bonjour. That only reaches a server in Docker when its container uses `network_mode: host`. With the compose files on this page, enter the server’s address in the app instead.',
+  },
+  {
     title: 'Behind Caddy, nginx or another HTTPS proxy',
     body: 'If your own HTTPS reverse proxy in front of Synara doesn’t send `X-Forwarded-Proto`, set `SERVER_SSL_SUPPORTED: "true"` so apps know to use https/wss.',
   },
@@ -201,7 +205,7 @@ export const synaraProxy = {
   points: [
     {
       title: 'Your address',
-      body: 'Your server answers at the proxy’s address followed by its `PROXY_ID`, for example `http://proxy.example.com:8081/my-server`. Every server on one proxy needs its own id.',
+      body: 'Your server answers at the proxy’s address followed by its `PROXY_ID`, for example `http://proxy.example.com:8081/my-server`. Every server on one proxy needs its own id. Without `PROXY_ID` the server gets a random one that changes with every restart, so set it for an address that stays the same.',
     },
     {
       title: 'The key',
@@ -213,7 +217,7 @@ export const synaraProxy = {
     },
     {
       title: 'What stays direct',
-      body: 'Login, your library, playback and downloads work as on a direct connection. The MCP endpoint, the Subsonic API, radio stream URLs and server mirroring don’t go through the proxy. Use the server’s own address for those.',
+      body: 'Login, your library, playback, downloads and friend quizzes work as on a direct connection. Another Synara server can also mirror yours through the proxy. The MCP endpoint, the Subsonic API and radio stream URLs don’t go through the proxy. Use the server’s own address for those. The same goes for the mirror page, which runs on the server you copy to.',
     },
   ],
 }
@@ -271,6 +275,13 @@ export const services: Service[] = [
     title: 'Podcasts',
     body: 'Subscribed feeds are checked every hour. For each show, the server either streams episodes from the feed or imports them, so they are stored on your server. Your own shows go into the podcast folder, one folder per show. Searching podcast directories needs a Podcast Index key and secret, set with these variables or in the admin settings.',
     env: ['PODCASTS_LIBRARY_PATH', 'PODCAST_INDEX_API_KEY', 'PODCAST_INDEX_API_SECRET'],
+  },
+  {
+    title: 'Links to other streaming services',
+    body: 'The server looks up where your songs, albums and new releases are on other streaming services through a link resolver. It needs an API key. Without one, the server skips these lookups. You can also run your own link resolver and point `LINKRESOLVER_URL` at it.',
+    env: ['LINKRESOLVER_API_KEY', 'LINKRESOLVER_URL'],
+    href: '/docs/server_administration/',
+    linkLabel: 'Link resolver setup',
   },
 ]
 
