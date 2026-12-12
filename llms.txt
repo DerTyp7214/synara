@@ -1,0 +1,42 @@
+# Synara
+
+> Synara is a music server you run on your own hardware. Your FLAC, WAV and AIFF files stay lossless, and native apps on Android, iPhone, iPad and desktop play them the way they were recorded. The server is open source under GPL-2.0. The apps are free.
+
+## Site
+
+- [Home](https://synara.audio/): What Synara is, how the server and the apps fit together, and the main features.
+- [Apps](https://synara.audio/apps/): Screenshots of the Synara apps for Android, iPhone, iPad and desktop (Linux, Windows and macOS).
+- [Download](https://synara.audio/download/): Download Synara for Android, iPhone, iPad, Linux, Windows and macOS, add the Arch Linux repository, or pull the server image. Stable and dev channels.
+- [Run a server](https://synara.audio/server/): Self-host Synara with Docker Compose: requirements, a minimal SQLite setup, a full setup with Postgres and a Redis cluster, environment variables and first steps.
+- [Docs](https://synara.audio/docs/): The synara-api documentation rendered on this site.
+- [Privacy policy](https://synara.audio/privacy/): What data the Synara apps and this website process, and where it goes.
+
+## Docs
+
+Markdown sources of the synara-api documentation.
+
+- [Overview](https://raw.githubusercontent.com/DerTyp7214/synara-api/master/docs/README.md)
+- [Getting Started as a Client](https://raw.githubusercontent.com/DerTyp7214/synara-api/master/docs/CLIENT_GETTING_STARTED.md): The four API surfaces, picking one, and a first login-and-search call. Start here.
+- [Kotlin RPC Client Guide](https://raw.githubusercontent.com/DerTyp7214/synara-api/master/docs/CLIENT_KOTLIN_RPC.md): Using the common-rpc Kotlin/KMP SDK: BaseRpcServiceManager, login, services, streaming Flows.
+- [REST for Client Developers](https://raw.githubusercontent.com/DerTyp7214/synara-api/master/docs/CLIENT_REST.md): The HTTP/JSON surface for non-Kotlin clients: route derivation, parameter binding, authentication.
+- [Authentication](https://raw.githubusercontent.com/DerTyp7214/synara-api/master/docs/AUTHENTICATION.md): Logging in, JWTs and refresh tokens, API keys, and how each is presented over RPC and REST.
+- [Streaming and Playback](https://raw.githubusercontent.com/DerTyp7214/synara-api/master/docs/STREAMING_AND_PLAYBACK.md): Streaming audio, transcoding, queues and multi-device playback sync.
+- [API Versioning](https://raw.githubusercontent.com/DerTyp7214/synara-api/master/docs/API_VERSIONING.md): The API-version and UI-schema-version headers and how the server adapts responses to older clients.
+- [Server-Driven UI](https://raw.githubusercontent.com/DerTyp7214/synara-api/master/docs/SERVER_DRIVEN_UI.md): Rendering server-described UI (slots, pages, home cards, hooks), with the importer as a worked example.
+- [Client Settings](https://raw.githubusercontent.com/DerTyp7214/synara-api/master/docs/CLIENT_SETTINGS.md): Keeping client settings on the server, synced across devices or per device.
+- [Synara Mock Server](https://raw.githubusercontent.com/DerTyp7214/synara-api/master/docs/MOCK_SERVER.md): Running a mock server that generates dummy RPC/REST responses for client development.
+- [Synara RPC Services Documentation](https://raw.githubusercontent.com/DerTyp7214/synara-api/master/docs/RPC_SERVICES.md)
+- [Synara Data Models](https://raw.githubusercontent.com/DerTyp7214/synara-api/master/docs/MODELS.md)
+- [Synara Permissions](https://raw.githubusercontent.com/DerTyp7214/synara-api/master/docs/PERMISSIONS.md)
+- [Synara REST API](https://raw.githubusercontent.com/DerTyp7214/synara-api/master/docs/REST_API.md)
+- [Synara API Constants](https://raw.githubusercontent.com/DerTyp7214/synara-api/master/docs/API_CONSTANTS.md)
+- [Synara Server UI Contributions](https://raw.githubusercontent.com/DerTyp7214/synara-api/master/docs/SERVER_UI_CONTRIBUTIONS.md)
+- [Environment Variables Documentation](https://raw.githubusercontent.com/DerTyp7214/synara-api/master/docs/ENVIRONMENT_VARIABLES.md)
+- [Synara Custom Plugins](https://raw.githubusercontent.com/DerTyp7214/synara-api/master/docs/PLUGINS.md): Writing a plugin (ISynaraPlugin): importers, indexers, routes, scheduled tasks, server-driven UI.
+- [Synara MCP (listen history)](https://raw.githubusercontent.com/DerTyp7214/synara-api/master/docs/MCP.md): The read-only Model Context Protocol endpoint for querying listening history from an AI assistant.
+- [Synara Listen Backup](https://raw.githubusercontent.com/DerTyp7214/synara-api/master/docs/LISTEN_BACKUP.md): Running a standalone receiver that keeps a copy of listening history.
+- [Synara Credential Server](https://raw.githubusercontent.com/DerTyp7214/synara-api/master/docs/CREDENTIAL_SERVER.md): Running a standalone server that hands third-party credentials to Synara servers and plugins.
+- [Architecture](https://raw.githubusercontent.com/DerTyp7214/synara-api/master/docs/ARCHITECTURE.md): Module map, request flow, package layout, DI, workers, migrations, generators.
+- [Development](https://raw.githubusercontent.com/DerTyp7214/synara-api/master/docs/DEVELOPMENT.md): Cloning, running, testing, the common-rpc submodule workflow, adding an RPC method, troubleshooting.
+- [Upgrading PostgreSQL](https://raw.githubusercontent.com/DerTyp7214/synara-api/master/docs/POSTGRES_UPGRADE.md): Upgrading the PostgreSQL major version in Docker, compose and TrueNAS: dump/restore and pg_upgrade --link, rollback, version pinning.
+- [Deprecations](https://raw.githubusercontent.com/DerTyp7214/synara-api/master/docs/DEPRECATIONS.md): Checklist of what to remove or change when an API, UI schema or plugin API version bump reaches a target version.
