@@ -44,12 +44,10 @@ const pages: { title: string; path: string; description: string }[] = [
   },
 ]
 
-/** Raw markdown of a docs file in the synara-api repository. README is the repository root one. */
+/** Raw markdown of a docs file in the synara-api repository (the docs/ folder the site renders). */
 function rawUrl(file: string): string {
   const base = REPO.replace('https://github.com/', 'https://raw.githubusercontent.com/')
-  return file === 'README.md'
-    ? `${base}/${REPO_BRANCH}/README.md`
-    : `${base}/${REPO_BRANCH}/docs/${file}`
+  return `${base}/${REPO_BRANCH}/docs/${file}`
 }
 
 export const GET: RequestHandler = () => {
