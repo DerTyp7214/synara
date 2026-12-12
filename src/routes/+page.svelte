@@ -10,6 +10,34 @@
   import ModernSetupTeaser from '$lib/designs/modern/home/SetupTeaser.svelte'
   import ModernCta from '$lib/designs/modern/home/Cta.svelte'
   import { hero, sections } from '$lib/components/home/content'
+  import { REPO } from '$lib/docs/config'
+  import { SITE } from '$lib/site'
+
+  const jsonLd = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'SoftwareApplication',
+        '@id': `${SITE}/#software`,
+        name: 'Synara',
+        description: hero.lead,
+        url: `${SITE}/`,
+        applicationCategory: 'MultimediaApplication',
+        operatingSystem: 'Android, iOS, iPadOS, Linux, Windows, macOS',
+        downloadUrl: `${SITE}/download/`,
+        codeRepository: REPO,
+        sameAs: [REPO],
+        offers: { '@type': 'Offer', price: '0' },
+      },
+      {
+        '@type': 'WebSite',
+        '@id': `${SITE}/#website`,
+        name: 'Synara',
+        url: `${SITE}/`,
+      },
+    ],
+  }
+  const json = JSON.stringify(jsonLd).replace(/</g, '\\u003c')
 </script>
 
 <svelte:head>
@@ -18,6 +46,8 @@
     name="description"
     content="Synara is a music server you run yourself, with native apps for Android, iPhone, iPad and desktop. Keep your FLAC, WAV and AIFF library lossless, import from Tidal, Apple Music, YouTube and SoundCloud, and scrobble to ListenBrainz and Last.fm."
   />
+  <!-- eslint-disable-next-line svelte/no-at-html-tags, @typescript-eslint/no-unused-expressions -- JSON built at build time from constants, `<` escaped -->
+  {@html '<script type="application/ld+json">' + json + '</script>'}
 </svelte:head>
 
 <!-- Both designs are prerendered; CSS hides the inactive one (DESIGN.md, "Variants"). -->
