@@ -12,3 +12,7 @@ src/lib/designs/modern/tokens.css
 
 # Static assets are served as-is (app-site-association files must stay byte-identical)
 /static
+
+# local notes, excluded from git
+.agent-memory
+/AGENTS.md
